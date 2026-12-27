@@ -60,11 +60,20 @@ node bin/tgcloud-bindings.mjs preview dist/php --sqlite :memory: '/sql hello'
 ## Local tests
 
 For the full suite, install the Go build tools and a 64-bit PHP CLI with
-`curl`, `pdo_sqlite` and `sqlite3`. Use Node.js 24+ to include SQLite previews.
+`curl`, `mbstring`, `pdo_sqlite` and `sqlite3`. Use Node.js 24+ to include SQLite previews.
+
+[GitHub Actions](../.github/workflows/ci.yml) runs on every push and pull request.
+It tests and vets each Go module, including the examples under `testdata`,
+and runs the native PHP, SQLite and integration suites. It builds the standalone
+bots, portable examples and combined demo. The demo test runs all 24 cases
+through both compiled engines with in-memory SQLite and an HTTP fixture.
+It checks the same expectations as the cloud test and compares the two engines.
+CI requires no Telegram credentials and never deploys a bot.
 
 | Command | Coverage |
 | --- | --- |
 | `npm test` | Compiled handlers in restricted V8, SDK behavior, build configuration, schema, runtime isolation and native comparisons |
+| `npm run build:demo && npm run test:demo` | Offline Go and PHP comparison on the [demo cases](../test/fixtures/cloud-cases.json) with Node.js 24+ |
 | `npm run test:php-sqlite` | PDO and SQLite3 behavior in native and embedded PHP |
 | `php examples/php/test.php` | Native PHP commands, SDK fixtures and private notes |
 | `(cd examples/go && CGO_ENABLED=0 GOTOOLCHAIN=go1.21.13 go test ./...)` | Go commands, callbacks, SDK, database driver and HTTP transport |

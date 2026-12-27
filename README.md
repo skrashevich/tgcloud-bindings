@@ -1,5 +1,7 @@
 # Go and PHP bots on Telegram Serverless
 
+[![PHP and Go](https://github.com/skrashevich/tgcloud-bindings/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/skrashevich/tgcloud-bindings/actions/workflows/ci.yml)
+
 Write the logic for one Telegram update in Go or PHP. The build turns it into JavaScript modules that run in Telegram's V8 environment. Your handler can call the Bot API directly, use HTTP, read and write files, and return additional actions for delivery. Telegram hosts the handler and supplies the bot identity through its SDK. [Telegram Serverless](https://core.telegram.org/bots/serverless)
 
 | Runtime | How it runs in Telegram | Start here |

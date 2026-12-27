@@ -10,6 +10,7 @@
     "build:go": "node scripts/build.mjs go",
     "build:php": "node scripts/build.mjs php",
     "build:demo": "node scripts/build-demo.mjs",
+    "test:demo": "node --test test/demo.mjs",
     "check:cloud": "node scripts/check-cloud.mjs",
     "check:sqlite": "node scripts/check-sqlite.mjs",
     "test:php-sqlite": "node --experimental-vm-modules --test examples/php/sqlite-test.mjs",

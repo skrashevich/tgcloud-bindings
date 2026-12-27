@@ -3,6 +3,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkNotes } from './check-notes.mjs';
+import { assertDemoActions } from './demo-cases.mjs';
 import { resolveToken } from '../node_modules/@tgcloud/cli/src/core/credentials.js';
 import { getFiles, runFunction, describeServerError } from '../node_modules/@tgcloud/cli/src/api/endpoints.js';
 
@@ -62,13 +63,7 @@ export default async function ({ cases }) {
   for (const language of languages) {
     const results = response.result.results[language];
     for (const [index, example] of cases.entries()) {
-      if (example.expected) {
-        assert.deepEqual(results[index], example.expected, language + ' / ' + example.name);
-      } else {
-        const help = results[index].find(action => action.method === 'sendMessage');
-        assert.match(help.params.text, /\/sum/);
-        assert.equal(help.params.reply_markup.inline_keyboard[0][1].callback_data, 'id');
-      }
+      assertDemoActions(language, example, results[index]);
     }
   }
   if (languages.length === 2) {
