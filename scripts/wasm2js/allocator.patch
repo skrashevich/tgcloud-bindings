@@ -1,0 +1,69 @@
+--- a/Zend/zend_alloc.c
++++ b/Zend/zend_alloc.c
+@@ -663,6 +663,10 @@
+ 
+ static void *zend_mm_chunk_alloc_int(size_t size, size_t alignment)
+ {
++#ifdef __EMSCRIPTEN__
++	void *ptr = NULL;
++	return posix_memalign(&ptr, alignment, size) ? NULL : ptr;
++#else
+ 	void *ptr = zend_mm_mmap(size);
+ 
+ 	if (ptr == NULL) {
+@@ -709,6 +713,7 @@
+ #endif
+ 		return ptr;
+ 	}
++#endif
+ }
+ 
+ static void *zend_mm_chunk_alloc(zend_mm_heap *heap, size_t size, size_t alignment)
+@@ -725,6 +730,9 @@
+ 
+ static void zend_mm_chunk_free(zend_mm_heap *heap, void *addr, size_t size)
+ {
++#ifdef __EMSCRIPTEN__
++	free(addr);
++#else
+ #if ZEND_MM_STORAGE
+ 	if (UNEXPECTED(heap->storage)) {
+ 		heap->storage->handlers.chunk_free(heap->storage, addr, size);
+@@ -732,10 +740,14 @@
+ 	}
+ #endif
+ 	zend_mm_munmap(addr, size);
++#endif
+ }
+ 
+ static int zend_mm_chunk_truncate(zend_mm_heap *heap, void *addr, size_t old_size, size_t new_size)
+ {
++#ifdef __EMSCRIPTEN__
++	return 0;
++#else
+ #if ZEND_MM_STORAGE
+ 	if (UNEXPECTED(heap->storage)) {
+ 		if (heap->storage->handlers.chunk_truncate) {
+@@ -751,10 +763,14 @@
+ #else
+ 	return 0;
+ #endif
++#endif
+ }
+ 
+ static int zend_mm_chunk_extend(zend_mm_heap *heap, void *addr, size_t old_size, size_t new_size)
+ {
++#ifdef __EMSCRIPTEN__
++	return 0;
++#else
+ #if ZEND_MM_STORAGE
+ 	if (UNEXPECTED(heap->storage)) {
+ 		if (heap->storage->handlers.chunk_extend) {
+@@ -778,6 +794,7 @@
+ #else
+ 	return 0;
+ #endif
++#endif
+ }
+ 
+ static zend_always_inline void zend_mm_chunk_init(zend_mm_heap *heap, zend_mm_chunk *chunk)

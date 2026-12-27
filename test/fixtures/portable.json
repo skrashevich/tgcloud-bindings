@@ -1,0 +1,9 @@
+{
+  "api": { "getMe": { "id": 1, "is_bot": true, "username": "fixture_bot", "first_name": "Test" } },
+  "http": {
+    "GET https://core.telegram.org/bots/serverless": {
+      "status": 200, "body": "Telegram Serverless", "headers": { "content-type": "text/html" }
+    }
+  },
+  "files": { "sample_id": "AP8=" }
+}

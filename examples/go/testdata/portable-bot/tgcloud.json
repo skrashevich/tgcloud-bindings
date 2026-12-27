@@ -1,0 +1,4 @@
+{
+  "assets": ["assets/greeting.txt"],
+  "updates": ["message"]
+}

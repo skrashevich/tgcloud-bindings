@@ -1,0 +1,6 @@
+{
+  "updates": [],
+  "endpoints": ["remind"],
+  "tasks": ["notify"],
+  "static": "web"
+}

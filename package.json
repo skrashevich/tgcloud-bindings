@@ -1,0 +1,34 @@
+{
+  "name": "tgcloud-bindings",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:go": "node scripts/build.mjs go",
+    "build:php": "node scripts/build.mjs php",
+    "build:demo": "node scripts/build-demo.mjs",
+    "check:cloud": "node scripts/check-cloud.mjs",
+    "check:sqlite": "node scripts/check-sqlite.mjs",
+    "test:php-sqlite": "node --experimental-vm-modules --test examples/php/sqlite-test.mjs",
+    "test": "node --experimental-vm-modules --test test/*.test.mjs examples/php/sdk-test.mjs examples/php/host-test.mjs",
+    "doctor": "node bin/tgcloud-bindings.mjs doctor",
+    "build:portable": "node scripts/build.mjs go examples/go/testdata/portable-bot dist/portable-go && node scripts/build.mjs php examples/php/portable-bot dist/portable-php",
+    "check:portable": "npm run build:portable && node scripts/check-portable.mjs",
+    "php:coverage": "node --experimental-vm-modules scripts/php-coverage.mjs",
+    "php:engine": "node scripts/wasm2js/rebuild.mjs"
+  },
+  "devDependencies": {
+    "@noble/ciphers": "1.3.0",
+    "@tgcloud/cli": "0.3.0",
+    "acorn": "8.16.0",
+    "esbuild": "0.28.2",
+    "eslint-scope": "7.2.2",
+    "fflate": "0.8.2",
+    "php-parser": "3.7.0"
+  },
+  "bin": {
+    "tgcloud-bindings": "bin/tgcloud-bindings.mjs"
+  }
+}

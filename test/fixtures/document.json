@@ -1,0 +1,9 @@
+{
+  "update_id": 2,
+  "message": {
+    "message_id": 14,
+    "chat": { "id": 42, "type": "private" },
+    "caption": "/copy",
+    "document": { "file_id": "sample_id", "file_size": 2, "file_name": "sample.bin" }
+  }
+}

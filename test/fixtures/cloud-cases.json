@@ -1,0 +1,125 @@
+[
+  {
+    "name": "SQLite compatibility layer with positional parameters",
+    "input": { "type": "message", "payload": { "chat": { "id": 42 }, "text": "/sql O'Brien 👋" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": 42, "text": "SQLite · 9 · O'Brien 👋" } }]
+  },
+  {
+    "name": "parameterized SQLite expression",
+    "input": { "type": "message", "payload": { "chat": { "id": 42 }, "text": "/db O'Brien 👋" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": 42, "text": "SQLite · 9 · O'Brien 👋" } }]
+  },
+  {
+    "name": "real HTTP response",
+    "input": { "type": "message", "payload": { "chat": { "id": 42 }, "text": "/http" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": 42, "text": "HTTP 200 · Telegram Serverless" } }]
+  },
+  {
+    "name": "private notes ignored in groups",
+    "input": { "type": "message", "payload": { "chat": { "type": "group", "id": -100 }, "text": "/note" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -100, "text": "Use a private chat." } }]
+  },
+  {
+    "name": "start with inline menu",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/start" } }
+  },
+  {
+    "name": "help with inline menu",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/help" } }
+  },
+  {
+    "name": "Unicode echo",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "Привет 👋" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "Привет 👋" } }]
+  },
+  {
+    "name": "explicit echo preserves trailing whitespace",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/echo Привет\nмир  " } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "Привет\nмир  " } }]
+  },
+  {
+    "name": "echo requires text",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/echo" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "Использование: /echo текст" } }]
+  },
+  {
+    "name": "signed sum",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/sum 10 -3 2" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "Сумма: 9" } }]
+  },
+  {
+    "name": "sum accepts upper bound",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/sum 1000000000 1000000000" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "Сумма: 2000000000" } }]
+  },
+  {
+    "name": "sum rejects decimal",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/sum 1.5 2" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "Использование: /sum 10 -3 2\nУкажите от 2 до 20 целых чисел от -1000000000 до 1000000000." } }]
+  },
+  {
+    "name": "chat and sender IDs",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "from": { "id": 123456789 }, "text": "/id" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "ID чата: -1002345678901\nID пользователя: 123456789" } }]
+  },
+  {
+    "name": "missing sender ID",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/id" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "ID чата: -1002345678901\nID пользователя: недоступен" } }]
+  },
+  {
+    "name": "own group mention",
+    "input": { "type": "message", "botUsername": "svkserverlessbot", "payload": { "chat": { "id": -1002345678901 }, "text": "/sum@SVKSERVERLESSBOT 2 3" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "Сумма: 5" } }]
+  },
+  {
+    "name": "another bot mention",
+    "input": { "type": "message", "botUsername": "svkserverlessbot", "payload": { "chat": { "id": -1002345678901 }, "text": "/id@anotherbot" } },
+    "expected": []
+  },
+  {
+    "name": "dice API action",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/dice" } },
+    "expected": [{ "method": "sendDice", "params": { "chat_id": -1002345678901, "emoji": "🎲" } }]
+  },
+  {
+    "name": "unknown command",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "text": "/unknown" } },
+    "expected": [{ "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "Неизвестная команда. Используйте /help." } }]
+  },
+  {
+    "name": "non-text update",
+    "input": { "type": "message", "payload": { "chat": { "id": -1002345678901 }, "photo": [] } },
+    "expected": []
+  },
+  {
+    "name": "callback uses clicker identity",
+    "input": { "type": "callback_query", "payload": { "id": "callback-id", "data": "id", "from": { "id": 123456789 }, "message": { "chat": { "id": -1002345678901 }, "from": { "id": 9195176174 } } } },
+    "expected": [
+      { "method": "answerCallbackQuery", "params": { "callback_query_id": "callback-id" } },
+      { "method": "sendMessage", "params": { "chat_id": -1002345678901, "text": "ID чата: -1002345678901\nID пользователя: 123456789" } }
+    ]
+  },
+  {
+    "name": "callback sends animated dice",
+    "input": { "type": "callback_query", "payload": { "id": "dice-callback", "data": "dice", "message": { "chat": { "id": -1002345678901 } } } },
+    "expected": [
+      { "method": "answerCallbackQuery", "params": { "callback_query_id": "dice-callback" } },
+      { "method": "sendDice", "params": { "chat_id": -1002345678901, "emoji": "🎲" } }
+    ]
+  },
+  {
+    "name": "callback opens help",
+    "input": { "type": "callback_query", "payload": { "id": "help-callback", "data": "help", "message": { "chat": { "id": -1002345678901 } } } }
+  },
+  {
+    "name": "inline-only callback acknowledged",
+    "input": { "type": "callback_query", "payload": { "id": "inline-callback", "data": "dice", "inline_message_id": "inline-id" } },
+    "expected": [{ "method": "answerCallbackQuery", "params": { "callback_query_id": "inline-callback" } }]
+  },
+  {
+    "name": "obsolete callback acknowledged",
+    "input": { "type": "callback_query", "payload": { "id": "obsolete-callback", "data": "old-action" } },
+    "expected": [{ "method": "answerCallbackQuery", "params": { "callback_query_id": "obsolete-callback", "text": "Кнопка устарела. Откройте /help." } }]
+  }
+]

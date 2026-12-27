@@ -1,0 +1,22 @@
+--- a/ext/date/lib/timelib.h
++++ b/ext/date/lib/timelib.h
+@@ -105,7 +105,7 @@
+ # endif
+ #endif
+ 
+-#if (defined(__x86_64__) || defined(__LP64__) || defined(_LP64) || defined(_WIN64)) && !defined(TIMELIB_FORCE_LONG32)
++#if (defined(ZEND_ENABLE_ZVAL_LONG64) || defined(__x86_64__) || defined(__LP64__) || defined(_LP64) || defined(_WIN64)) && !defined(TIMELIB_FORCE_LONG32)
+ typedef int64_t timelib_long;
+ typedef uint64_t timelib_ulong;
+ # define TIMELIB_LONG_MAX INT64_MAX
+--- a/ext/filter/logical_filters.c
++++ b/ext/filter/logical_filters.c
+@@ -120,7 +120,7 @@
+ 	}
+ 
+ 	if ((end - str > MAX_LENGTH_OF_LONG - 1) /* number too long */
+-	 || (SIZEOF_LONG == 4 && (end - str == MAX_LENGTH_OF_LONG - 1) && *str > '2')) {
++	 || (SIZEOF_ZEND_LONG == 4 && (end - str == MAX_LENGTH_OF_LONG - 1) && *str > '2')) {
+ 		/* overflow */
+ 		return -1;
+ 	}

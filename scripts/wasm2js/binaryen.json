@@ -1,0 +1,8 @@
+{
+  "name": "binaryen",
+  "version": "134.0.0",
+  "dist": {
+    "tarball": "https://registry.npmjs.org/binaryen/-/binaryen-134.0.0.tgz",
+    "integrity": "sha512-iKmXcktGAG8SaA5fO89u/d+c4CI5cFttwa1jy092kLMaRsleMssPWa5cTDlc39iNVd5gzA+nv+ssqzR1eVUeJQ=="
+  }
+}

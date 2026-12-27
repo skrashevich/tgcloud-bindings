@@ -1,0 +1,6 @@
+{
+  "binding_notes": {
+    "chat_id": { "type": "integer", "primaryKey": true },
+    "note": { "type": "text", "notNull": true }
+  }
+}

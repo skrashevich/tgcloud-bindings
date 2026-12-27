@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram reminder</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+ body { font: 1rem system-ui; padding: 1rem; color: var(--tg-theme-text-color); background: var(--tg-theme-bg-color) }
+ button { padding: .8rem 1rem; border: 0; border-radius: .6rem; color: var(--tg-theme-button-text-color,white); background: var(--tg-theme-button-color,#1675c5); font: inherit }
+</style>
+<h1>Reminder</h1>
+<button>Remind me in one minute</button>
+<p aria-live="polite"></p>
+<script>
+ const button = document.querySelector('button');
+ const statusLine = document.querySelector('p');
+ Telegram.WebApp.ready();
+ button.onclick = () => {
+   button.disabled = true;
+   Telegram.WebApp.Serverless.call('remind', {}, (error, result) => {
+     if (!error && result.queued) {
+       statusLine.textContent = 'Reminder scheduled.';
+     } else {
+       statusLine.textContent = 'Could not schedule your reminder.';
+       button.disabled = false;
+     }
+   });
+ };
+</script>
+</html>

@@ -1,0 +1,12 @@
+/dist/
+/node_modules/
+.tgcloud/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
