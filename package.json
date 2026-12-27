@@ -1,6 +1,7 @@
 {
   "name": "tgcloud-bindings",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=18"

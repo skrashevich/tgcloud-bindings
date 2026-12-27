@@ -293,3 +293,7 @@ The Go build pins Go **1.21.13** and [GopherJS **1.21.0**](https://github.com/go
 | `chat not found` or expired callback | Start a conversation with the correct test bot and use a fresh button. Synthetic IDs are for action previews. |
 | Missing or stale replies | Check the target app, rebuild, review the deployed revision and inspect `webhook`. Check the expected update type and the bot's permissions in the chat. |
 | `no such table: binding_notes` | [Create the notes table](docs/sdk.md#persistent-notes) in the project used for the check. |
+
+## License
+
+The project is licensed under the [MIT License](LICENSE). Third-party components retain their own licenses. See [vendor/php-wasm](vendor/php-wasm/) for the licenses of the bundled PHP engine and its dependencies.
